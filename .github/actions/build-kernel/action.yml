@@ -1819,6 +1819,9 @@ runs:
             [ -f "$KERNEL_SIDE_PATCH" ] || { echo "::error::内核侧 SUSFS 补丁不存在: $KERNEL_SIDE_PATCH"; exit 1; }
             PY=python3
             "$PY" -c '' >/dev/null 2>&1 || PY=python
+            # FinaSU 2.2 assumes a different SUSFS API even on the same GKI.
+            "$PY" "$GITHUB_WORKSPACE/scripts/finasu_compat/align_susfs_api.py" \
+              "$KSU_FOLDER/kernel/feature/path_hide.c" "$COMMON_KERNEL_FOLDER/fs/susfs.c"
             "$PY" - "$KERNEL_SIDE_PATCH" "$KSU_FOLDER/kernel" <<'PY'
         import pathlib, re, sys
 
