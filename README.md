@@ -26,7 +26,7 @@ This repository builds **OnePlus device kernels** with GitHub Actions, integrati
 
 | Workflow | Purpose | Notes |
 |:---|:---|:---|
-| `build-kernel-release.yml` | Batch build & optional release | Select `ColorOS15+16+17` / `ColorOS15+16` / `ColorOS15` / `ColorOS16` / `ColorOS17` or a GKI filter |
+| `build-kernel-release.yml` | Batch build & optional release | Select `ColorOS15+16+17` / `ColorOS16+17` / `ColorOS15+16` / `ColorOS15` / `ColorOS16` / `ColorOS17` or a GKI filter |
 | `oneplus-custom.yml` | Custom single-device build | 159 device versions, custom kernel version name & build time |
 
 ## ✨ Features
@@ -48,6 +48,8 @@ This repository builds **OnePlus device kernels** with GitHub Actions, integrati
 | </> Unicode Bypass Fix | Prevent path traversal and other detections using non-printable Unicode codepoints |
 | 🐳 Droidspaces & NTSync | Optional container support with NTSync kernel compatibility |
 | 🔌 Faster SDP charging | Allow 900mA instead of 500mA for (SDP) USB data ports. (Host data port must support 900mA [USB 3.0 ports]) |
+| 🔌 Oplus PLC | Bypass charging on selected 5.10 and 5.15 devices. Install the [companion module](https://github.com/fatalcoder524/oplus_bypass_charging/releases/) to control it. |
+| 🧭 [ADIOS](https://github.com/firelzrd/adios) | Default I/O scheduler on supported kernels. No patch is available for 6.1.57 or 6.1.75. |
 | ♆♆ USB-ADB Gating | Control adb state based on USB connection state |
 
 ## 🚀 Usage
@@ -99,6 +101,7 @@ A commit is a hash string representing the state of a repository at a specific p
 - [Re-Kernel](https://github.com/Sakion-Team/Re-Kernel)
 - [NoMount](https://github.com/maxsteeel/nomount)
 - [Droidspaces](https://github.com/ravindu644/Droidspaces-OSS)
+- [ADIOS](https://github.com/firelzrd/adios)
 - [ZyCromerZ/Clang](https://github.com/ZyCromerZ/Clang) (build compiler)
 - [OnePlusOSS](https://github.com/OnePlusOSS) (kernel sources) & [CodeLinaro](https://git.codelinaro.org/) (prebuilt toolchains)
 
@@ -151,7 +154,7 @@ A commit is a hash string representing the state of a repository at a specific p
 
 | 工作流 | 用途 | 说明 |
 |:---|:---|:---|
-| `build-kernel-release.yml` | 批量构建 & 可选发布 | 选择 `ColorOS15+16+17` / `ColorOS15+16` / `ColorOS15` / `ColorOS16` / `ColorOS17` 或 GKI 过滤 |
+| `build-kernel-release.yml` | 批量构建 & 可选发布 | 选择 `ColorOS15+16+17` / `ColorOS16+17` / `ColorOS15+16` / `ColorOS15` / `ColorOS16` / `ColorOS17` 或 GKI 过滤 |
 | `oneplus-custom.yml` | 自定义单设备构建 | 159 个设备版本、自定义内核版本名与构建时间 |
 
 ## ✨ 功能特性
@@ -173,6 +176,8 @@ A commit is a hash string representing the state of a repository at a specific p
 | </> Unicode 绕过修复 | 防止使用不可打印的 Unicode 码点进行路径穿越及其他检测 |
 | 🐳 Droidspaces & NTSync | 可选容器支持及 NTSync 内核兼容补丁 |
 | 🔌 Faster SDP charging | 允许 (SDP) USB 数据口使用 900 mA 而非 500 mA（主机数据口需支持 900 mA [USB 3.0 端口]） |
+| 🔌 Oplus PLC | 部分 5.10 和 5.15 设备支持旁路供电，需安装[配套模块](https://github.com/fatalcoder524/oplus_bypass_charging/releases/)才能控制。 |
+| 🧭 [ADIOS](https://github.com/firelzrd/adios) | 支持的内核默认使用 ADIOS I/O 调度器。6.1.57 和 6.1.75 暂无适用补丁。 |
 | ♆♆ USB-ADB Gating | 根据 USB 连接状态控制 adb 开关 |
 
 ## 🚀 用途
@@ -224,6 +229,7 @@ A commit is a hash string representing the state of a repository at a specific p
 - [Re-Kernel](https://github.com/Sakion-Team/Re-Kernel)
 - [NoMount](https://github.com/maxsteeel/nomount)
 - [Droidspaces](https://github.com/ravindu644/Droidspaces-OSS)
+- [ADIOS](https://github.com/firelzrd/adios)
 - [ZyCromerZ/Clang](https://github.com/ZyCromerZ/Clang)（构建编译器）
 - [OnePlusOSS](https://github.com/OnePlusOSS)（内核源码）& [CodeLinaro](https://git.codelinaro.org/)（预构建工具链）
 
